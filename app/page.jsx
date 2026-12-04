@@ -38,7 +38,8 @@ export default function Home() {
   const [isConsentOpen, setIsConsentOpen] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [captureTab, setCaptureTab] = useState(true);
-  const [sttEngine, setSttEngine] = useState('native'); // 'native' | 'deepgram'
+  const [sttEngine, setSttEngine] = useState('deepgram'); // 'native' | 'deepgram'
+  const [activeProvider, setActiveProvider] = useState('deepgram');
   const [language, setLanguage] = useState('multi'); // 'multi' | 'hi-IN' | 'en-US'
   const [activeSpeaker, setActiveSpeaker] = useState('Speaker 1');
   const [meetingTitle, setMeetingTitle] = useState('');
@@ -139,6 +140,7 @@ export default function Home() {
 
       await engine.start({ captureTab, preferredEngine: sttEngine, language });
       audioEngineRef.current = engine;
+      setActiveProvider(engine.sttProvider || sttEngine);
       setIsRecording(true);
 
       timerIntervalRef.current = setInterval(() => {
@@ -512,7 +514,9 @@ export default function Home() {
                     <span>{meetingTitle}</span>
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Streaming live transcription with sub-second latency
+                    {activeProvider === 'deepgram'
+                      ? `Deepgram Nova-3 (${language === 'multi' ? 'Multilingual' : language}) • Dual-stream audio active`
+                      : `Web Speech Engine (${language === 'multi' ? 'en-IN' : language}) • Mic-only fallback`}
                   </p>
                 </div>
               </div>
