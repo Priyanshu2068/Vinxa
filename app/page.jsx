@@ -378,13 +378,13 @@ export default function Home() {
                           className="bg-white/[0.04] border border-white/10 hover:border-indigo-500/40 rounded-xl px-3 py-1.5 text-xs text-indigo-300 focus:outline-none cursor-pointer transition-colors"
                         >
                           <option value="multi" className="bg-[#10131B] text-slate-200">
-                            🌐 Multilingual / Hinglish (Hindi + English)
+                            🇮🇳 Hindi + English (Hinglish)
                           </option>
                           <option value="hi-IN" className="bg-[#10131B] text-slate-200">
                             🇮🇳 Pure Hindi (हिन्दी)
                           </option>
                           <option value="en-US" className="bg-[#10131B] text-slate-200">
-                            🇺🇸 English (Global)
+                            🇺🇸 Pure English
                           </option>
                         </select>
                       </div>
