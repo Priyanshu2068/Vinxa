@@ -39,7 +39,7 @@ export default function Home() {
   const [isRecording, setIsRecording] = useState(false);
   const [captureTab, setCaptureTab] = useState(true);
   const [sttEngine, setSttEngine] = useState('native'); // 'native' | 'deepgram'
-  const [language, setLanguage] = useState('en-IN'); // 'en-IN' | 'hi-IN' | 'en-US'
+  const [language, setLanguage] = useState('multi'); // 'multi' | 'hi-IN' | 'en-US'
   const [activeSpeaker, setActiveSpeaker] = useState('Speaker 1');
   const [meetingTitle, setMeetingTitle] = useState('');
   const [duration, setDuration] = useState(0);
@@ -365,17 +365,24 @@ export default function Home() {
                         <span className="text-slate-400 font-medium">Language:</span>
                         <select
                           value={language}
-                          onChange={(e) => setLanguage(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setLanguage(val);
+                            // True multilingual code-switching requires Deepgram Nova-3
+                            if (val === 'multi') {
+                              setSttEngine('deepgram');
+                            }
+                          }}
                           className="bg-white/[0.04] border border-white/10 hover:border-indigo-500/40 rounded-xl px-3 py-1.5 text-xs text-indigo-300 focus:outline-none cursor-pointer transition-colors"
                         >
-                          <option value="en-IN" className="bg-[#10131B] text-slate-200">
-                            🇮🇳 Hinglish (English / Hindi Mix)
+                          <option value="multi" className="bg-[#10131B] text-slate-200">
+                            🌐 Multilingual / Hinglish (Hindi + English)
                           </option>
                           <option value="hi-IN" className="bg-[#10131B] text-slate-200">
                             🇮🇳 Pure Hindi (हिन्दी)
                           </option>
                           <option value="en-US" className="bg-[#10131B] text-slate-200">
-                            🌐 English (Global)
+                            🇺🇸 English (Global)
                           </option>
                         </select>
                       </div>
@@ -392,7 +399,7 @@ export default function Home() {
                             ⚡ Web Speech Engine (Instant &lt;0.2s, Free)
                           </option>
                           <option value="deepgram" className="bg-[#10131B] text-slate-200">
-                            ☁️ Deepgram Nova-2 (Cloud AI Diarization)
+                            ☁️ Deepgram Nova-3 (Multilingual + Diarization)
                           </option>
                         </select>
                       </div>
